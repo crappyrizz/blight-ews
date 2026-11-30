@@ -54,6 +54,11 @@ class SensorNode {
 SensorNode pickNode(List<SensorNode> nodes, String? rememberedId) =>
     nodes.firstWhere((n) => n.nodeId == rememberedId, orElse: () => nodes.first);
 
+const String defenseNodeId = 'node-01';
+
+List<SensorNode> availableNodesForApp(List<SensorNode> nodes) =>
+    nodes.where((node) => node.nodeId == defenseNodeId).toList(growable: false);
+
 /// How a sensor is named in the picker: its place, then its ID.
 String nodeLabel(SensorNode node) => '${node.location} (${node.nodeId})';
 
