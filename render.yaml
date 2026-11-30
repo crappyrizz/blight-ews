@@ -30,4 +30,4 @@ services:
       - key: AT_USERNAME
         value: sandbox
       - key: SMS_DRY_RUN
-        value: "true"          # set to false in the dashboard to send sandbox SMS
+        value: "false"         # demo: send to the Africa's Talking sandbox simulator
