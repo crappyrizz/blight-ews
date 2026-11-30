@@ -50,14 +50,14 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() => _error = null);
     try {
       final me = await api.me();
-      final nodes = await api.nodes();
+      final nodes = availableNodesForApp(await api.nodes());
       final remembered = await api.rememberedNodeId();
       if (!mounted) return;
       if (nodes.isEmpty) {
         setState(
           () => _error =
-              'No sensor is linked to your account yet. '
-              'Please contact your extension officer to set one up.',
+              'Bench node A (node-01) is not linked to this account yet. '
+              'Please contact your extension officer to set it up.',
         );
         return;
       }

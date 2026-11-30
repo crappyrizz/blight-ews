@@ -403,17 +403,22 @@ void main() {
   });
 
   group('Sensor picker', () {
-    final plot = SensorNode(nodeId: 'NODE-E30CEA4721CE', location: 'Kinangop plot');
+    final plot = SensorNode(nodeId: 'node-01', location: 'Bench node A');
+    final secondBench = SensorNode(nodeId: 'node-02', location: 'Bench node B');
     final sim = SensorNode(nodeId: 'wokwi-01', location: 'Wokwi node');
     final demo = SensorNode(nodeId: 'demo-01', location: 'Demo node');
 
-    test('reopens on the sensor the farmer last chose', () {
-      expect(pickNode([plot, sim, demo], 'demo-01'), same(demo));
+    test('only bench node A is available in app workflows', () {
+      expect(availableNodesForApp([secondBench, sim, plot, demo]), [same(plot)]);
     });
 
-    test('falls back to the first sensor when nothing, or a sensor no longer theirs, was remembered', () {
-      expect(pickNode([plot, sim], null), same(plot));
-      expect(pickNode([plot, sim], 'node-99'), same(plot));
+    test('ignores a remembered node that is no longer available', () {
+      final available = availableNodesForApp([secondBench, sim, plot, demo]);
+      expect(pickNode(available, 'demo-01'), same(plot));
+    });
+
+    test('returns no selectable nodes when bench node A is missing', () {
+      expect(availableNodesForApp([secondBench, sim, demo]), isEmpty);
     });
 
     test('names a sensor by place, then ID', () {
